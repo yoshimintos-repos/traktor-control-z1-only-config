@@ -13,10 +13,17 @@ Ein Mod für den **Native Instruments Traktor Kontrol Z1 MK2**. Der Gain-Knopf s
 - EQ-Mode: Loop Size (1/32 … 32) mit Soft Takeover. Der Knopf „holt“ den Wert ab, wenn du zwischen den Modi wechselst oder die Loop Size per Maus änderst.
 - Stem-Mode: Drums wie im Original. **Mit Shift: Loop Size**.
 
-**Loop-Taste** (Shift + EQ-Taste links = Deck A, Shift + Stems-Taste rechts = Deck B)
+**Loop-Taste** (Shift + EQ-Taste links = linkes Deck, Shift + Stems-Taste rechts = rechtes Deck)
 - Kein Loop aktiv: Ein Loop mit der eingestellten Größe wird gesetzt.
 - Loop aktiv: Der Loop wird beendet.
 - Die Taste reagiert nur beim Drücken und kann nicht „hängen bleiben“.
+
+**4 Decks**
+- Die Mode-Taste schaltet die Z1 zwischen A/B und C/D um. Play/Pause, Laden, Sprung an den Track-Anfang, Loop-Taste und Gain-Knopf folgen dem Deck, das die Seite gerade steuert.
+- Sync liegt fest auf Shift + FX 1/2/3/4 = Deck A/B/C/D, ohne Umschalten.
+
+**Channel-FX-On-Taste**
+- Play/Pause. Ist „Only Browser“ an: gewählten Track laden (LED weiß gedimmt). Mit Shift: an den Track-Anfang.
 
 **Shift-Farben** (Shift = Filter-Taste)
 
@@ -24,12 +31,12 @@ Ein Mod für den **Native Instruments Traktor Kontrol Z1 MK2**. Der Gain-Knopf s
 |---|---|---|
 | Filter (Shift) | weiß | immer an: gedimmt = bereit, hell = gedrückt |
 | Loop-Tasten | grün | hell = Loop läuft |
-| FX 1 / FX 2 | blau | Sync Deck A / B, hell = Sync an ¹ |
+| FX 1 / 2 / 3 / 4 | blau | Sync Deck A / B / C / D, hell = Sync an |
 | Stems-Taste links | weiß | Only Browser + Browser-Modus, hell = an ¹ |
-| Channel-FX-On | weiß | Sprung an den Track-Anfang ¹ |
-| EQ rechts, FX 3, FX 4, Mode | aus | haben keine Shift-Belegung |
+| Channel-FX-On | weiß | Sprung an den Track-Anfang |
+| EQ rechts, Mode | aus | haben keine Shift-Belegung |
 
-¹ Die Funktion selbst kommt aus dem Begleit-Layout (siehe unten). Der Mod sorgt für die Farben.
+¹ Die Funktion selbst kommt aus dem Begleit-Layout (siehe unten). Der Mod sorgt für die Farbe.
 
 **Displays**
 - Seiten-Displays im Ruhezustand: Restzeit (hinterlegt kurz vor Track-Ende), BPM und Loop Size (hinterlegt, wenn ein Loop gesetzt ist).
@@ -50,9 +57,11 @@ Ein Mod für den **Native Instruments Traktor Kontrol Z1 MK2**. Der Gain-Knopf s
 
 ### Begleit-Layout (empfohlen)
 
-[`layout/Z1MK2 Layout fuer Loop-Mod.tsi`](layout/) ist das Controller-Layout des Autors: Shift auf der Filter-Taste, Sync, Seek, Browser-Steuerung und mehr. Belegung: [`layout/LAYOUT.md`](layout/LAYOUT.md).
+[`layout/Z1MK2 Layout fuer Loop-Mod.tsi`](layout/) ist das Controller-Layout des Autors: Shift auf der Filter-Taste und die Browser-Steuerung mit den Cue-Tasten. Belegung: [`layout/LAYOUT.md`](layout/LAYOUT.md).
 
 Import: Traktor → Preferences → Controller Manager → „Add…“ → „Import TSI“. Ein vorhandener Z1-MK2-Eintrag sollte vorher entfernt werden.
+
+**Update auf Version 9:** Das Begleit-Layout bitte neu importieren. Im alten Layout lagen Play/Pause, Laden, Seek und Sync fest auf Deck A/B, das würde sich mit dem Mod doppeln (z. B. Sync zweimal umgeschaltet). `Layout pruefen.bat` meldet das.
 
 **Eigenes Layout?** Damit der Mod deine Shift-Taste erkennt, muss im Controller Manager bei der Zeile, die die Filter-Taste zu Shift macht, **„Override factory map“ aus** sein. Dasselbe gilt für alle Zeilen, die nur mit Shift aktiv sind und deren Taste leuchten soll.
 

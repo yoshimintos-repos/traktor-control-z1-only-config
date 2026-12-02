@@ -1,5 +1,13 @@
 # Changelog
 
+## Version 9
+- 4 Decks: Play/Pause, Track laden und Sprung an den Track-Anfang (Shift) macht jetzt der Mod statt des Layouts. Sie folgen damit dem Deck, das die Seite gerade steuert (A/B oder C/D über die Mode-Taste), genau wie Loop-Taste, Gain-Knopf und Displays.
+- Sync fest auf Shift + FX 1/2/3/4 = Deck A/B/C/D, ohne Umschalten.
+- Alle Deck-Befehle haben je Deck einen festen Zielpfad (wie im Original von NI), statt das Deck als Variable im Pfad zu tragen.
+- Channel-FX-On lädt den Track, wenn „Only Browser“ an ist (LED weiß gedimmt), sonst Play/Pause.
+- Begleit-Layout: Die deck-festen Zeilen sind entfernt (15 statt 22 Zeilen). Shift + Stems-Taste links setzt Only Browser und den Browser-Modus der Cue-Tasten bei jedem Druck gleich, sodass beide nicht mehr dauerhaft auseinanderlaufen. Das Layout muss neu importiert werden.
+- `Layout pruefen.bat` erkennt ein altes Layout mit festen Deck-Zeilen.
+
 ## Version 8
 - Begleit-Layout korrigiert: Der Browser-Modus (Modifier 3) wurde mit Shift + Mode eingeschaltet und mit Shift + Stems-Taste links ausgeschaltet. Jetzt schaltet Shift + Stems-Taste links ihn an und aus, zusammen mit „Only Browser“. Die Mode-Taste (die auch in den MIDI-Mode schaltet) hat mit Shift keine Funktion mehr.
 - Mod: Die Mode-Taste ist mit Shift aus (vorher orange für den Browser-Modus) und wechselt mit Shift auch nicht die Decks.

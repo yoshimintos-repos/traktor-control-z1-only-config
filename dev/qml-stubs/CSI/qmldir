@@ -33,3 +33,4 @@ Z1MK2 1.0 Z1MK2.qml
 ConstantValue 1.0 ConstantValue.qml
 DecksAssignment 1.0 DecksAssignment.qml
 SelectedChannelFX 1.0 SelectedChannelFX.qml
+TriggerPropertyAdapter 1.0 TriggerPropertyAdapter.qml

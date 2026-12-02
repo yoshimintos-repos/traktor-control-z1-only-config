@@ -49,7 +49,7 @@ foreach ($devi in (Frames ($devs[1] + 4) $devs[2])) {
   if ($devi[0] -ne 'DEVI') { continue }
   $s = Str $devi[1]
   if ($s[0] -ne 'Traktor.Kontrol Z1 MK2') { continue }
-  $info = [ordered]@{ Rows = 0; OldLoop = $false; ShiftOverride = $null; Port = 'None' }
+  $info = [ordered]@{ Rows = 0; OldLoop = $false; FixedDecks = $false; ShiftOverride = $null; Port = 'None' }
   $ddat = (Frames $s[1] $devi[2])[0]
   $ddpt = (Frames $ddat[1] $ddat[2]) | Where-Object { $_[0] -eq 'DDPT' } | Select-Object -First 1
   if ($ddpt) { $info.Port = (Str $ddpt[1])[0] }                         # In-Port ("None" = Eintrag inaktiv)
@@ -61,6 +61,7 @@ foreach ($devi in (Frames ($devs[1] + 4) $devs[2])) {
         $info.Rows++
         $cmd = U32 ($cmai[1] + 8)
         if ($cmd -in 202, 2192, 2196) { $info.OldLoop = $true }          # Loop Active On / Loop Set / Loop Size Selector
+        if ($cmd -in 100, 103, 125, 3076) { $info.FixedDecks = $true }   # Play/Pause, Seek, Sync, Laden: ab Mod-Version 9 im Mod (folgt A/B bzw. C/D)
         if ($cmd -eq 2548) { $info.ShiftOverride = ((U32 ($cmai[2] - 4)) -eq 0) }  # Modifier #1: "Override factory map" an?
       }
     }
@@ -76,6 +77,7 @@ foreach ($d in $z1) {
   if ($d.Port -eq 'None' -or $d.Port -eq '') { $hint = 'inaktiv (kein Geraet zugewiesen) - schadet nicht' }
   elseif ($d.Rows -eq 0)   { $hint = 'leer - schadet nicht, kann entfernt werden' }
   elseif ($d.OldLoop)      { $hint = 'ENTFERNEN: enthaelt alte Loop-Zeilen (stoeren die Loop-Taste / den Gain-Knopf des Mods)'; $problem = $true }
+  elseif ($d.FixedDecks)   { $hint = 'ALTES LAYOUT: Play/Sync/Seek/Laden fest auf Deck A/B - neues Begleit-Layout importieren (sonst z. B. Sync doppelt)'; $problem = $true }
   elseif ($d.ShiftOverride){ $hint = 'Bei "Modifier #1" ist "Override factory map" an - der Mod erkennt Shift nicht'; $problem = $true }
   else                     { $hint = 'passt zum Mod' }
   $portText = if ($d.Port -eq 'None' -or $d.Port -eq '') { 'Port: None' } else { 'Port: Z1 MK2' }
